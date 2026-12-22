@@ -34,7 +34,7 @@ class SettingsServiceProvider extends ServiceProvider
     {
         \DB::enableQueryLog();
         // define the routes for the application
-        $this->setupRoutes($this->app->router);
+        $this->setupRoutes($this->app['router']);
 
         // only use the Settings package if the Settings table is present in the database
         if (!\App::runningInConsole() && count(Schema::getColumnListing('settings'))) {
